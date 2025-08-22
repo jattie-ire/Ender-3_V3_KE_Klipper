@@ -260,6 +260,8 @@ class HandleCommandGeneration:
             '_DECL_OUTPUT': self.decl_output
         }
     def decl_command(self, req):
+        if any(key in req for key in ("prtouch", "get_pres", "get_steps", "step_prtouch")):
+            return
         funcname, flags, msgname = req.split()[1:4]
         if msgname in self.commands:
             error("Multiple definitions for command '%s'" % msgname)
